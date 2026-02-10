@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Results - Object Detection System</title>
+    <link rel="stylesheet" href="css/results-style.css">
+    <style>
+        .results-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #000000;
+            color: #ffffff;
+            border: 2px solid #000000;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            margin-top: 30px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .back-button:hover {
+            background: #333333;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .image-section {
+            background: #ffffff;
+            padding: 30px;
+            border: 2px solid #000000;
+        }
+
+        .info-section {
+            background: #ffffff;
+            padding: 30px;
+            border: 2px solid #000000;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        #resultCanvas {
+            max-width: 100%;
+            border: 2px solid #000000;
+        }
+
+        .metadata-panel {
+            background: #f5f5f5;
+            padding: 20px;
+            border: 2px solid #000000;
+            margin-bottom: 25px;
+        }
+
+        .metadata-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .metadata-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .metadata-item:last-child {
+            border-bottom: none;
+        }
+
+        .metadata-label {
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .metadata-value {
+            color: #666666;
+            text-align: right;
+        }
+
+        .objects-panel {
+            background: #f5f5f5;
+            padding: 20px;
+            border: 2px solid #000000;
+        }
+
+        .object-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #ffffff;
+            border: 2px solid #000000;
+            margin-bottom: 10px;
+        }
+
+        .object-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .object-name {
+            font-weight: 600;
+            color: #000000;
+            text-transform: capitalize;
+            font-size: 0.95rem;
+        }
+
+        .object-count {
+            background: #000000;
+            color: #ffffff;
+            padding: 4px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            min-width: 35px;
+            text-align: center;
+        }
+
+        @media (max-width: 968px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="results-container">
+            <a href="index.html" class="back-button">← Back to Upload</a>
+
+            <div class="results-grid">
+                <div class="image-section">
+                    <h2 class="section-title">Detected Image</h2>
+                    <canvas id="resultCanvas"></canvas>
+                </div>
+
+                <div class="info-section">
+                    <h2 class="section-title">Image Metadata</h2>
+                    <div class="metadata-panel">
+                        <div class="metadata-title">File Information</div>
+                        <div id="metadataList"></div>
+                    </div>
+
+                    <h2 class="section-title">Detected Objects</h2>
+                    <div class="objects-panel">
+                        <div id="objectsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/results.js"></script>
+</body>
+</html>

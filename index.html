@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Detection System</title>
+    <link rel="stylesheet" href="css/index-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Object Detection System</h1>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <h2 class="section-title">Upload Image</h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-text">Drag and drop your image here</div>
+                    <div class="upload-subtext">or click to select file</div>
+                    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+                </div>
+
+                <div class="custom-prompt-section">
+                    <label for="customPrompt" class="prompt-label">Custom Prompt (Optional)</label>
+                    <input type="text" id="customPrompt" class="prompt-input" placeholder="Example: 'detect only cars and people' or 'find all animals'">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" id="detectBtn" disabled>Detect Objects</button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <div class="loading-text">Processing image...</div>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
